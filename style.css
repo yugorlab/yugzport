@@ -62,9 +62,10 @@ h1{font:clamp(32px,7vw,56px)/1.2 var(--pixel);color:var(--green);margin:4px 0 22
 .hero-grid:hover .sharp{opacity:1}
 .hero-grid:hover .px{opacity:0}
 
-.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.about-grid>*{min-width:0}
 .row{display:flex;gap:12px;justify-content:space-between;margin:0 0 6px}
-.diag .row span{flex:1;overflow:hidden;white-space:nowrap}
+.diag .row span{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
 .diag .row span::after{content:" ........................................";color:var(--line)}
 .ok{color:var(--green)}.warn{color:var(--amber)}
 .text p{margin:0 0 14px;max-width:62ch}
@@ -92,8 +93,11 @@ figcaption{margin-top:10px;font-size:14px;color:var(--dim)}
 
 footer{max-width:1040px;margin:56px auto 0;padding:24px max(16px,4vw) 40px;color:var(--dim);font-size:13px;border-top:2px solid var(--line)}
 
+@media (max-width:1000px){
+  .about-grid{grid-template-columns:minmax(0,1fr)}
+}
 @media (max-width:760px){
-  .hero-grid,.about-grid{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:1fr}
   .logo-wrap{max-width:200px;order:-1}
   .top nav{gap:12px}
   .brand{font-size:10px}
