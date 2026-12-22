@@ -35,6 +35,7 @@ h3{font-size:16px;color:var(--amber);margin-bottom:6px}
 
 /* окна в стиле терминала */
 .win{background:var(--panel);border:2px solid var(--line);box-shadow:6px 6px 0 #000}
+.win + .win{margin-top:24px}
 .bar{display:flex;align-items:center;gap:7px;padding:8px 12px;border-bottom:2px solid var(--line);color:var(--dim);font-size:13px}
 .bar i{width:10px;height:10px;border-radius:50%;display:block}
 .bar .r{background:#ff5f57}.bar .y{background:#febc2e}.bar .g{background:#28c840}
@@ -84,6 +85,7 @@ figcaption{margin-top:10px;font-size:14px;color:var(--dim)}
 .log .row{padding:6px 0;border-bottom:1px dashed var(--line)}
 .log .row:last-child{border:0}
 .log .date{color:var(--dim);flex:0 0 56px}
+.log .date{flex:0 0 auto;min-width:56px;white-space:nowrap;margin-right:4px}
 .log .row span:nth-child(2){flex:1}
 .log b{color:var(--amber);font-weight:400;text-align:right}
 
