@@ -115,3 +115,26 @@ footer{max-width:1040px;margin:56px auto 0;padding:24px max(16px,4vw) 40px;color
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.cursor{animation:none}.logo-wrap img{transition:none}
 }
+
+@keyframes logo-boot{
+  0%{opacity:0}
+  15%{opacity:1}
+  25%{opacity:.2}
+  40%{opacity:1;transform:translateX(-3px)}
+  55%{opacity:.4;transform:translateX(3px)}
+  70%,100%{opacity:1;transform:none}
+}
+@keyframes logo-glitch{
+  0%,86%,100%{transform:none;opacity:1}
+  88%{transform:translate(-3px,1px);opacity:.35}
+  90%{transform:translate(3px,-2px);opacity:1}
+  92%{transform:translate(-2px,0);opacity:.5}
+  94%{transform:translate(2px,1px);opacity:1}
+  96%{transform:translate(-1px,-1px);opacity:.7}
+}
+.logo-wrap{
+  animation:
+    logo-boot .7s steps(1,end) 1,
+    logo-glitch 6s steps(1,end) 1.5s infinite;
+}
+@media (prefers-reduced-motion:reduce){.logo-wrap{animation:none}}
