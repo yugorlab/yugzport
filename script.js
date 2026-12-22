@@ -66,7 +66,7 @@
           if (!c.spin) c.el.textContent = c.text;
         }
         if (!c.done) c.el.textContent = ch;
-        else if (c.spin) c.el.textContent = ch + " " + c.text;
+        else if (c.spin) c.el.textContent = frames[Math.floor(f / 4) % 4] + " " + c.text;
       });
     }, 100);
   }
