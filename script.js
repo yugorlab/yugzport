@@ -78,4 +78,9 @@
     });
   }, { threshold: 0.4 });
   Array.prototype.forEach.call(document.querySelectorAll(".diag"), function (b) { dio.observe(b); });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".spin"), function (el) {
+    var text = el.textContent, n = 0;
+    function draw() { el.textContent = frames[Math.floor(n / 4) % 4] + " " + text; }
+    draw(); setInterval(function () { n++; draw(); }, 100);  });
 })();
