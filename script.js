@@ -4,7 +4,7 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduce || !("IntersectionObserver" in window)) return;
-  
+
   var groups = [];
   Array.prototype.forEach.call(document.querySelectorAll(".type"), function (el) {
     var box = el.closest(".text, .lines") || el.parentElement;
@@ -47,4 +47,35 @@
   }, { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
 
   groups.forEach(function (g) { io.observe(g.box); });
+
+  var frames = ["/", "|", "\\", "-"];
+  function diag(box) {
+    var cells = Array.prototype.slice.call(box.querySelectorAll(".row b")).map(function (b, i) {
+      b.style.minWidth = b.offsetWidth + "px";
+      b.classList.add("loading");
+      return { el: b, text: b.textContent, spin: b.classList.contains("warn"), end: 1000 + i * 250, done: false };
+    });
+    var t0 = Date.now(), f = 0;
+    var id = setInterval(function () {
+      f++;
+      var now = Date.now() - t0, ch = frames[f % 4];
+      cells.forEach(function (c) {
+        if (!c.done && now >= c.end) {
+          c.done = true;
+          c.el.classList.remove("loading");
+          if (!c.spin) c.el.textContent = c.text;
+        }
+        if (!c.done) c.el.textContent = ch;
+        else if (c.spin) c.el.textContent = ch + " " + c.text;
+      });
+    }, 100);
+  }
+  var dio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      dio.unobserve(e.target);
+      diag(e.target);
+    });
+  }, { threshold: 0.4 });
+  Array.prototype.forEach.call(document.querySelectorAll(".diag"), function (b) { dio.observe(b); });
 })();
