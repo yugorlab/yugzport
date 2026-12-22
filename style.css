@@ -88,6 +88,10 @@ figcaption{margin-top:10px;font-size:14px;color:var(--dim)}
 .log .date{flex:0 0 auto;min-width:56px;white-space:nowrap;margin-right:4px}
 .log .row span:nth-child(2){flex:1}
 .log b{color:var(--amber);font-weight:400;text-align:right}
+.log .text .out{max-width:none;padding-left:0}
+.log .text b.out{display:block;text-align:left;margin-bottom:6px!important}
+
+.type.typing::after{content:"";display:inline-block;width:.55em;height:1em;margin-left:3px;background:var(--green);vertical-align:text-bottom}
 
 .status{margin:18px 0 0!important;color:var(--green)}
 .cursor{display:inline-block;width:10px;height:1.1em;background:var(--green);margin-left:6px;vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
